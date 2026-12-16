@@ -23,5 +23,5 @@ I06, I14–I16, I21–I24 подтверждают соответствующи�
 
 ## Воспроизведение
 
-См. README.md. Репозиторий: https://github.com/martynyuk-nastena-rg/praact .
+См. README.md. Репозиторий: https://github.com/martynyuk-nastena-rg/pract .
 Проверенная версия отмечена тегом practice-v2. Номер коммита: git rev-parse HEAD.

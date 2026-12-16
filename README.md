@@ -91,12 +91,12 @@ CSV-программы Python и Java — сравнительные реали�
 
 ## Репозиторий и воспроизведение
 
-GitHub: https://github.com/martynyuk-nastena-rg/praact
+GitHub: https://github.com/martynyuk-nastena-rg/pract
 Версия проверенного кода отмечена тегом `practice-v2`.
 
 ```sh
-git clone https://github.com/martynyuk-nastena-rg/praact.git
-cd praact
+git clone https://github.com/martynyuk-nastena-rg/pract.git
+cd pract
 git checkout practice-v2
 ```
 
