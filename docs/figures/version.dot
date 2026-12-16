@@ -1,0 +1,14 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=.2,ranksep=.28];
+ node [shape=box,fontname="DejaVu Sans",fontsize=13];edge [fontname="DejaVu Sans",fontsize=11];
+ start [shape=oval,label="Начало"];
+ init [label="best = null; множество ключей пусто"];
+ loop [shape=diamond,label="Есть следующая версия?"];
+ valid [shape=diamond,label="Ключ уникален, номер > 0?"];
+ error [shape=oval,label="Ошибка данных"];
+ match [shape=diamond,label="Нужный ресурс?\nСтатус approved?\nНомер больше best?"];
+ update [label="best = текущая версия"];
+ ret [shape=oval,label="Вернуть best или null"];
+ start->init->loop;loop->valid [label="Да"];valid->error [label="Нет"];valid->match [label="Да"];
+ match->update [label="Да"];update->loop;match->loop [label="Нет"];loop->ret [label="Нет"];
+}

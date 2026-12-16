@@ -1,0 +1,1 @@
+PASS: real Chromium browser workflow. Initial ready=3,5; early task 4 start rejected; input version 1 bound to task 3; task 3 started, reviewed and approved; ready=4,5 after page reload. Screenshots in docs/figures. Unity Editor not executed.

@@ -1,0 +1,7 @@
+id,title,status,deps
+T1,Script,approved,
+T2,Storyboard,approved,T1
+T3,Animation,todo,T2
+T4,Compositing,todo,T3
+T5,Sound,todo,T1
+T6,Master,todo,T4|T5

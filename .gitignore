@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.class
+*.db
+results/*.json
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/Obj/
+unity/UserSettings/
+*.sqlite3
+/docs/prototype.bundle
+/docs/git-history.txt
+
+data/working*.sqlite3*
+
+/docs/version.txt

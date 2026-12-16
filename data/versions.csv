@@ -1,0 +1,4 @@
+asset_id,number,status,uri
+character,1,approved,assets/character/v001.blend
+character,2,review,assets/character/v002.blend
+background,1,approved,assets/background/v001.png

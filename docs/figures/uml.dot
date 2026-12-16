@@ -1,0 +1,17 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=.2,nodesep=.25,ranksep=.5];
+ node [shape=record,fontname="DejaVu Sans",fontsize=14];edge [fontname="DejaVu Sans",fontsize=10];
+ w [label="{WorkItem abstract|id, title\l|kind()\l}"];
+ t [label="{ProductionTask|private status\ldependencies\l|status(), kind()\l}"];
+ p [label="{Planner interface|order()\l}"];
+ k [label="{KahnPlanner|order()\l}"];
+ r [label="{TaskRepository\ninterface|load()\l}"];
+ c [label="{CsvTaskRepository|path\l|load()\l}"];
+ s [label="{PipelineService|planner\l|ready()\ltransition()\lcurrent()\l}"];
+ v [label="{AssetVersion record|assetId, number\lstatus, uri\l}"];
+ {rank=same;w;p;r} {rank=same;t;k;c} {rank=same;s}
+ w -> t [style=invis];p -> k [style=invis];r -> c [style=invis];
+ t->w [arrowhead=empty,constraint=false];k->p [style=dashed,arrowhead=empty,constraint=false];c->r [style=dashed,arrowhead=empty,constraint=false];
+ t->s [style=invis];k->s [style=invis];
+ s->p [label="использует",constraint=false];s->t [label="обрабатывает",constraint=false];s->v [label="выбирает"];
+}

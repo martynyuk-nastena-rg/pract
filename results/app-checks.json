@@ -1,0 +1,686 @@
+[
+  {
+    "id": "I01",
+    "function": "Загрузка из SQLite",
+    "input": "GET /api/state",
+    "expected": [
+      "3",
+      "5"
+    ],
+    "actual": [
+      "3",
+      "5"
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I02",
+    "function": "Блокировка зависимости",
+    "input": "Старт 4 до утверждения 3",
+    "expected": [
+      400,
+      "todo"
+    ],
+    "actual": [
+      400,
+      "todo"
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I03",
+    "function": "Отказ неутверждённого входа",
+    "input": "Привязка review-версии 2",
+    "expected": 400,
+    "actual": 400,
+    "result": "PASS"
+  },
+  {
+    "id": "I04",
+    "function": "Закрепление входа",
+    "input": "Привязка approved-версии 1",
+    "expected": {
+      "task_id": 3,
+      "version_id": 1
+    },
+    "actual": {
+      "task_id": 3,
+      "version_id": 1
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "I05",
+    "function": "Старт задачи",
+    "input": "Исполнитель начинает 3",
+    "expected": "in_progress",
+    "actual": "in_progress",
+    "result": "PASS"
+  },
+  {
+    "id": "I06",
+    "function": "Устаревший клиент",
+    "input": "Передан прежний статус todo",
+    "expected": 400,
+    "actual": 400,
+    "result": "PASS"
+  },
+  {
+    "id": "I07",
+    "function": "Фиксация входов",
+    "input": "Изменение входов начатой задачи",
+    "expected": 400,
+    "actual": 400,
+    "result": "PASS"
+  },
+  {
+    "id": "I08",
+    "function": "Передача на проверку",
+    "input": "3 → review",
+    "expected": "review",
+    "actual": "review",
+    "result": "PASS"
+  },
+  {
+    "id": "I09",
+    "function": "Контроль роли",
+    "input": "Исполнитель утверждает 3",
+    "expected": [
+      400,
+      "review"
+    ],
+    "actual": [
+      400,
+      "review"
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I10",
+    "function": "Возврат на доработку",
+    "input": "Режиссёр возвращает 3",
+    "expected": "rework",
+    "actual": "rework",
+    "result": "PASS"
+  },
+  {
+    "id": "I11",
+    "function": "Повторная проверка",
+    "input": "3: rework → in_progress → review → approved",
+    "expected": "approved",
+    "actual": "approved",
+    "result": "PASS"
+  },
+  {
+    "id": "I12",
+    "function": "Разблокировка следующего этапа",
+    "input": "После утверждения 3",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "id": "I13",
+    "function": "Роль проверки материала",
+    "input": "Исполнитель утверждает версию",
+    "expected": 400,
+    "actual": 400,
+    "result": "PASS"
+  },
+  {
+    "id": "I14",
+    "function": "Утверждение и журнал",
+    "input": "Версия 2 принята режиссёром",
+    "expected": [
+      2,
+      3
+    ],
+    "actual": [
+      2,
+      3
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I15",
+    "function": "Стабильный вход",
+    "input": "Утверждена новая версия; вход задачи прежний",
+    "expected": 1,
+    "actual": 1,
+    "result": "PASS"
+  },
+  {
+    "id": "I16",
+    "function": "Неизменяемость утверждения",
+    "input": "Повторное решение по версии",
+    "expected": 400,
+    "actual": 400,
+    "result": "PASS"
+  },
+  {
+    "id": "I17",
+    "function": "Новая редакция",
+    "input": "Добавление следующей версии",
+    "expected": [
+      3,
+      "review"
+    ],
+    "actual": [
+      3,
+      "review"
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I18",
+    "function": "Отклонение версии",
+    "input": "Версия 3 rejected; текущая остаётся 2",
+    "expected": 2,
+    "actual": 2,
+    "result": "PASS"
+  },
+  {
+    "id": "I19",
+    "function": "Роль координатора",
+    "input": "Исполнитель создаёт задачу",
+    "expected": 400,
+    "actual": 400,
+    "result": "PASS"
+  },
+  {
+    "id": "I20",
+    "function": "Создание задачи",
+    "input": "Координатор добавляет Титры",
+    "expected": [
+      7,
+      [
+        "6"
+      ]
+    ],
+    "actual": [
+      7,
+      [
+        "6"
+      ]
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I21",
+    "function": "Откат транзакции",
+    "input": "Несуществующий предшественник",
+    "expected": [
+      400,
+      7
+    ],
+    "actual": [
+      400,
+      7
+    ],
+    "result": "PASS"
+  },
+  {
+    "id": "I22",
+    "function": "Перезапуск сервиса",
+    "input": "Повторное открытие того же файла БД",
+    "expected": {
+      "tasks": [
+        {
+          "id": "1",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Сценарий",
+          "status": "approved",
+          "deps": []
+        },
+        {
+          "id": "2",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Раскадровка",
+          "status": "approved",
+          "deps": [
+            "1"
+          ]
+        },
+        {
+          "id": "3",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Анимация",
+          "status": "approved",
+          "deps": [
+            "2"
+          ]
+        },
+        {
+          "id": "4",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Композитинг",
+          "status": "todo",
+          "deps": [
+            "3"
+          ]
+        },
+        {
+          "id": "5",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Звук",
+          "status": "todo",
+          "deps": [
+            "1"
+          ]
+        },
+        {
+          "id": "6",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Мастер эпизода",
+          "status": "todo",
+          "deps": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "id": "7",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Титры",
+          "status": "todo",
+          "deps": [
+            "6"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "id": 1,
+          "asset_id": 1,
+          "number": 1,
+          "status": "approved",
+          "uri": "media/character-v001.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        },
+        {
+          "id": 2,
+          "asset_id": 1,
+          "number": 2,
+          "status": "approved",
+          "uri": "media/character-v002.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        },
+        {
+          "id": 3,
+          "asset_id": 2,
+          "number": 1,
+          "status": "approved",
+          "uri": "media/background-v001.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "background"
+        },
+        {
+          "id": 4,
+          "asset_id": 1,
+          "number": 3,
+          "status": "rejected",
+          "uri": "media/character-v003.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        }
+      ],
+      "order": [
+        "1",
+        "2",
+        "5",
+        "3",
+        "4",
+        "6",
+        "7"
+      ],
+      "ready": [
+        "4",
+        "5"
+      ],
+      "current": [
+        {
+          "id": 2,
+          "asset_id": 1,
+          "number": 2,
+          "status": "approved",
+          "uri": "media/character-v002.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        },
+        {
+          "id": 3,
+          "asset_id": 2,
+          "number": 1,
+          "status": "approved",
+          "uri": "media/background-v001.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "background"
+        }
+      ],
+      "members": [
+        {
+          "id": 1,
+          "name": "Исполнитель",
+          "role": "artist"
+        },
+        {
+          "id": 2,
+          "name": "Режиссёр",
+          "role": "reviewer"
+        },
+        {
+          "id": 3,
+          "name": "Координатор",
+          "role": "coordinator"
+        }
+      ],
+      "assets": [
+        {
+          "id": 1,
+          "project_id": 1,
+          "code": "character",
+          "kind": "model"
+        },
+        {
+          "id": 2,
+          "project_id": 1,
+          "code": "background",
+          "kind": "image"
+        }
+      ],
+      "inputs": [
+        {
+          "task_id": 3,
+          "version_id": 1
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "version_id": 1,
+          "reviewer_id": 2,
+          "decision": "approved",
+          "comment": "Учебный материал принят",
+          "created_at": "2026-12-16 17:51:50"
+        },
+        {
+          "id": 2,
+          "version_id": 3,
+          "reviewer_id": 2,
+          "decision": "approved",
+          "comment": "Учебный фон принят",
+          "created_at": "2026-12-16 17:51:50"
+        },
+        {
+          "id": 3,
+          "version_id": 2,
+          "reviewer_id": 2,
+          "decision": "approved",
+          "comment": "Принято",
+          "created_at": "2026-12-16 17:51:50"
+        },
+        {
+          "id": 4,
+          "version_id": 4,
+          "reviewer_id": 2,
+          "decision": "rejected",
+          "comment": "",
+          "created_at": "2026-12-16 17:51:50"
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "1",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Сценарий",
+          "status": "approved",
+          "deps": []
+        },
+        {
+          "id": "2",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Раскадровка",
+          "status": "approved",
+          "deps": [
+            "1"
+          ]
+        },
+        {
+          "id": "3",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Анимация",
+          "status": "approved",
+          "deps": [
+            "2"
+          ]
+        },
+        {
+          "id": "4",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Композитинг",
+          "status": "todo",
+          "deps": [
+            "3"
+          ]
+        },
+        {
+          "id": "5",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Звук",
+          "status": "todo",
+          "deps": [
+            "1"
+          ]
+        },
+        {
+          "id": "6",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Мастер эпизода",
+          "status": "todo",
+          "deps": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "id": "7",
+          "episode_id": 1,
+          "assignee_id": 1,
+          "title": "Титры",
+          "status": "todo",
+          "deps": [
+            "6"
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "id": 1,
+          "asset_id": 1,
+          "number": 1,
+          "status": "approved",
+          "uri": "media/character-v001.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        },
+        {
+          "id": 2,
+          "asset_id": 1,
+          "number": 2,
+          "status": "approved",
+          "uri": "media/character-v002.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        },
+        {
+          "id": 3,
+          "asset_id": 2,
+          "number": 1,
+          "status": "approved",
+          "uri": "media/background-v001.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "background"
+        },
+        {
+          "id": 4,
+          "asset_id": 1,
+          "number": 3,
+          "status": "rejected",
+          "uri": "media/character-v003.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        }
+      ],
+      "order": [
+        "1",
+        "2",
+        "5",
+        "3",
+        "4",
+        "6",
+        "7"
+      ],
+      "ready": [
+        "4",
+        "5"
+      ],
+      "current": [
+        {
+          "id": 2,
+          "asset_id": 1,
+          "number": 2,
+          "status": "approved",
+          "uri": "media/character-v002.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "character"
+        },
+        {
+          "id": 3,
+          "asset_id": 2,
+          "number": 1,
+          "status": "approved",
+          "uri": "media/background-v001.txt",
+          "author_id": 1,
+          "created_at": "2026-12-16 17:51:50",
+          "asset_code": "background"
+        }
+      ],
+      "members": [
+        {
+          "id": 1,
+          "name": "Исполнитель",
+          "role": "artist"
+        },
+        {
+          "id": 2,
+          "name": "Режиссёр",
+          "role": "reviewer"
+        },
+        {
+          "id": 3,
+          "name": "Координатор",
+          "role": "coordinator"
+        }
+      ],
+      "assets": [
+        {
+          "id": 1,
+          "project_id": 1,
+          "code": "character",
+          "kind": "model"
+        },
+        {
+          "id": 2,
+          "project_id": 1,
+          "code": "background",
+          "kind": "image"
+        }
+      ],
+      "inputs": [
+        {
+          "task_id": 3,
+          "version_id": 1
+        }
+      ],
+      "reviews": [
+        {
+          "id": 1,
+          "version_id": 1,
+          "reviewer_id": 2,
+          "decision": "approved",
+          "comment": "Учебный материал принят",
+          "created_at": "2026-12-16 17:51:50"
+        },
+        {
+          "id": 2,
+          "version_id": 3,
+          "reviewer_id": 2,
+          "decision": "approved",
+          "comment": "Учебный фон принят",
+          "created_at": "2026-12-16 17:51:50"
+        },
+        {
+          "id": 3,
+          "version_id": 2,
+          "reviewer_id": 2,
+          "decision": "approved",
+          "comment": "Принято",
+          "created_at": "2026-12-16 17:51:50"
+        },
+        {
+          "id": 4,
+          "version_id": 4,
+          "reviewer_id": 2,
+          "decision": "rejected",
+          "comment": "",
+          "created_at": "2026-12-16 17:51:50"
+        }
+      ]
+    },
+    "result": "PASS"
+  },
+  {
+    "id": "I23",
+    "function": "Эпизод от начала до завершения",
+    "input": "Все этапы и Титры утверждены",
+    "expected": true,
+    "actual": true,
+    "result": "PASS"
+  },
+  {
+    "id": "I24",
+    "function": "Целостность после сценариев",
+    "input": "PRAGMA integrity_check",
+    "expected": "ok",
+    "actual": "ok",
+    "result": "PASS"
+  }
+]

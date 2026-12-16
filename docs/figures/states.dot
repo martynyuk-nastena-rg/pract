@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=.2,ranksep=.4,nodesep=.5];node [shape=box,fontname="DejaVu Sans",fontsize=14];edge [fontname="DejaVu Sans",fontsize=12];
+ todo->in_progress [label="artist\nзависимости approved"];
+ in_progress->review [label="artist"];
+ review->approved [label="reviewer"];
+ review->rework [label="reviewer"];
+ rework->in_progress [label="artist\nзависимости approved",constraint=false];
+ approved [peripheries=2];
+ {rank=same;approved;rework}
+}

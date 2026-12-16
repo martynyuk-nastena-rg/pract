@@ -1,0 +1,15 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=.2,ranksep=.28];
+ node [shape=box,fontname="DejaVu Sans",fontsize=13];edge [fontname="DejaVu Sans",fontsize=11];
+ start [shape=oval,label="Начало"];
+ valid [label="Проверить идентификаторы, статусы и зависимости"];
+ init [label="Построить списки смежности и входные степени\nДобавить вершины степени 0 в очередь"];
+ loop [shape=diamond,label="Очередь пуста?"];
+ pop [label="Извлечь вершину и добавить в результат"];
+ next [label="Уменьшить степени последователей\nНулевые степени добавить в очередь"];
+ check [shape=diamond,label="Выдано V вершин?"];
+ ok [shape=oval,label="Вернуть порядок"];
+ err [shape=oval,label="Ошибка: цикл"];
+ start->valid->init->loop;loop->pop [label="Нет"];pop->next;next->loop;loop->check [label="Да"];
+ check->ok [label="Да"];check->err [label="Нет"];
+}

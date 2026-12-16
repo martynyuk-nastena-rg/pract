@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=LR,bgcolor=white,pad=0.25,nodesep=0.5];
+ node [fontname="DejaVu Sans",fontsize=14]; edge [fontname="DejaVu Sans",fontsize=12];
+ a [shape=box,width=3.1,height=1.5,label="A0\nПроизводство эпизода\nанимационного сериала"];
+ i [shape=plaintext,label="Идея и заказ\nСценарные материалы\nБиблиотека ресурсов"];
+ o [shape=plaintext,label="Мастер эпизода\nУтверждённые версии\nАрхив исходников"];
+ c [shape=plaintext,label="Техническое задание\nБюджет и сроки\nХудожественная концепция"];
+ m [shape=plaintext,label="Команда студии\nПрограммные средства\nВычислительные ресурсы"];
+ i -> a:w; a:e -> o; c -> a:n [constraint=false]; m -> a:s [constraint=false];
+ {rank=same;c;a;m} c -> a -> m [style=invis];
+}

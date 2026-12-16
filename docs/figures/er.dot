@@ -1,0 +1,19 @@
+digraph G {
+ graph [rankdir=TB,bgcolor=white,pad=0.2,nodesep=0.35,ranksep=0.6];
+ node [shape=record,fontname="DejaVu Sans",fontsize=12];edge [fontname="DejaVu Sans",fontsize=10];
+ project [label="PROJECT|PK id\ltitle\l"];
+ episode [label="EPISODE|PK id\lFK project_id\lnumber, title\l"];
+ member [label="MEMBER|PK id\lname, role\l"];
+ task [label="TASK|PK id\lFK episode_id\lFK assignee_id\ltitle, status\l"];
+ dependency [label="DEPENDENCY|PK FK task_id\lPK FK predecessor_id\l"];
+ asset [label="ASSET|PK id\lFK project_id\lcode, kind\l"];
+ version [label="ASSET_VERSION|PK id\lFK asset_id, author_id\lnumber, status, uri\lcreated_at\l"];
+ input [label="TASK_INPUT|PK FK task_id\lPK FK version_id\l"];
+ review [label="REVIEW|PK id\lFK version_id\lFK reviewer_id\ldecision, comment\lcreated_at\l"];
+ project -> episode [label="1:N"];project -> asset [label="1:N"];
+ episode -> task [label="1:N"];member -> task [label="1:N"];
+ task -> dependency [label="1:N два FK"];
+ asset -> version [label="1:N"];member -> version [label="1:N"];
+ task -> input [label="1:N"];version -> input [label="1:N"];
+ version -> review [label="1:N"];member -> review [label="1:N"];
+}

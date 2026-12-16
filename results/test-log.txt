@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "id": "T01_order",
+      "result": "PASS"
+    },
+    {
+      "id": "T02_ready",
+      "result": "PASS"
+    },
+    {
+      "id": "T03_cycle",
+      "result": "PASS"
+    },
+    {
+      "id": "T04_unknown",
+      "result": "PASS"
+    },
+    {
+      "id": "T05_duplicate_id",
+      "result": "PASS"
+    },
+    {
+      "id": "T06_current",
+      "result": "PASS"
+    },
+    {
+      "id": "T07_no_approved",
+      "result": "PASS"
+    },
+    {
+      "id": "T08_forbidden_jump",
+      "result": "PASS"
+    },
+    {
+      "id": "T09_blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "T10_approval_role",
+      "result": "PASS"
+    },
+    {
+      "id": "T11_start",
+      "result": "PASS"
+    },
+    {
+      "id": "T12_empty",
+      "result": "PASS"
+    },
+    {
+      "id": "T13_duplicate_version",
+      "result": "PASS"
+    },
+    {
+      "id": "T14_duplicate_edge",
+      "result": "PASS"
+    },
+    {
+      "id": "T15_sql_current",
+      "result": "PASS"
+    },
+    {
+      "id": "T16_fk",
+      "result": "PASS"
+    },
+    {
+      "id": "T17_duplicate_sql_version",
+      "result": "PASS"
+    },
+    {
+      "id": "T18_input_draft",
+      "result": "PASS"
+    },
+    {
+      "id": "T19_immutable",
+      "result": "PASS"
+    },
+    {
+      "id": "T20_self_dependency",
+      "result": "PASS"
+    },
+    {
+      "id": "T21_integrity",
+      "result": "PASS"
+    },
+    {
+      "id": "T22_foreign_key_check",
+      "result": "PASS"
+    },
+    {
+      "id": "T23_python_java_parity",
+      "result": "PASS"
+    },
+    {
+      "id": "T24_java_cycle",
+      "result": "PASS"
+    },
+    {
+      "id": "T25_java_unknown",
+      "result": "PASS"
+    },
+    {
+      "id": "T26_rejected_ignored",
+      "result": "PASS"
+    },
+    {
+      "id": "T27_unknown_version_status",
+      "result": "PASS"
+    },
+    {
+      "id": "T28_java_rejected_ignored",
+      "result": "PASS"
+    }
+  ],
+  "passed": 28,
+  "total": 28,
+  "python": "order=T1|T2|T5|T3|T4|T6\nready=T3|T5\ncurrent=1",
+  "java": "order=T1|T2|T5|T3|T4|T6\nready=T3|T5\ncurrent=1",
+  "sqlite_version": "3.53.1",
+  "unity": "Source provided; Editor compilation and visual review not performed."
+}
